@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+:root {
+  /* Gym Palette extracted from Figma reference + Planhat architectural structure */
+  --bg-obsidian: #0b0b0d;
+  --bg-surface: #121216;
+  --bg-elevated: #18181f;
+  --bg-tab: #1c1c23;
+
+  --accent-gold: #e5a900;
+  --accent-gold-hover: #f5bc1a;
+  --accent-gold-soft: rgba(229, 169, 0, 0.14);
+  --accent-cyan: #00b4d8;
+  --accent-whatsapp: #25d366;
+
+  --fg-primary: #ffffff;
+  --fg-secondary: #d4d4dc;
+  --fg-muted: #9898a6;
+
+  --border-hairline: #272730;
+  --border-strong: #3a3a47;
+  --grid-line: rgba(229, 169, 0, 0.08);
+}
+
+@theme inline {
+  --font-display: var(--font-barlow-condensed), "Barlow Condensed", sans-serif;
+  --font-sans: var(--font-barlow), "Barlow", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-obsidian);
+  color: var(--fg-primary);
+}
+
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--fg-primary);
+  font-family: var(--font-barlow), "Barlow", system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Planhat Frontier-inspired fixed architectural blueprint grid canvas */
+.architectural-grid-bg {
+  background-color: var(--bg-obsidian);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 72px 72px;
+  background-position: top center;
+}
+
+/* Signature Planhat stepped corner cutout on editorial photos */
+.stepped-cutout::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 72px;
+  height: 72px;
+  background-color: var(--bg-obsidian);
+  pointer-events: none;
+}
+
+/* Accessible focus outlines */
+:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+
+/* Custom hairline underline input style (Planhat #learn pattern) */
+.underline-input {
+  width: 100%;
+  background-color: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--border-strong);
+  padding: 0.75rem 0.25rem;
+  color: var(--fg-primary);
+  font-size: 0.95rem;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.underline-input::placeholder {
+  color: #6b6b7a;
+}
+
+.underline-input:focus {
+  outline: none;
+  border-bottom-color: var(--accent-gold);
+  background-color: rgba(229, 169, 0, 0.04);
+}
+
+.underline-input option {
+  background-color: #121216;
+  color: #ffffff;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
